@@ -64,6 +64,25 @@ Además de los flujos principales, las pruebas cubren flujos alternativos releva
 | 33 | Ver estadísticas de juego | `src/pruebas/administracion.test.ts` | Coincidencia con las estadísticas del juego, actualización tras compra y juego inexistente |
 | 34 | Configurar descuentos | `src/pruebas/administracion.test.ts` | Aplicación a varios juegos y actualización de precios; descuento fuera de rango, lista vacía, juego inexistente y ausencia de cambios parciales |
 
+## Pruebas E2E de interfaz (Playwright)
+
+Además de las pruebas de negocio, la carpeta [`e2e/`](./e2e) contiene **12 pruebas E2E** que arrancan la aplicación compilada y la recorren con Chromium:
+
+| Archivo | Flujo principal comprobado |
+|---|---|
+| `e2e/catalogo.spec.ts` | Búsqueda y filtro de catálogo, ficha anónima, redirección de rutas protegidas y bloqueo de acceso a administración para usuarios normales |
+| `e2e/usuarios.spec.ts` | Registro, modificación de perfil, cierre de sesión, error de credenciales y eliminación de cuenta |
+| `e2e/biblioteca.spec.ts` | Compra con crédito de alquiler, alquiler + instalación + juego + extensión, y flujo completo de compra + valoración negativa + devolución con reembolso |
+| `e2e/deseados.spec.ts` | Marcar/desmarcar deseado y aviso de bajada de precio tras configurar un descuento desde administración |
+| `e2e/administracion.spec.ts` | CRUD de juegos, búsqueda avanzada, descuentos, estadísticas, registro de pagos y alta de usuarios |
+
+Se ejecutan con:
+
+```bash
+npx playwright install chromium   # solo la primera vez
+npm run test:e2e                  # construye la app y ejecuta Playwright
+```
+
 ## Integración continua
 
-El workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) ejecuta `npm test` antes de construir y desplegar en GitHub Pages. Si alguna prueba falla, el despliegue no continúa.
+El workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) ejecuta `npm test` y `npm run test:e2e` antes de construir y desplegar en GitHub Pages. Si alguna prueba falla, el despliegue no continúa.

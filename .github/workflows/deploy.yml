@@ -50,6 +50,12 @@ jobs:
       - name: Construir la aplicación
         run: npm run build
 
+      - name: Instalar navegador para pruebas E2E
+        run: npx playwright install --with-deps chromium
+
+      - name: Ejecutar pruebas E2E
+        run: npm run test:e2e
+
       - name: Subir el artefacto de Pages
         uses: actions/upload-pages-artifact@v3
         with:

@@ -7,3 +7,9 @@ dist-ssr
 
 # Documento original del caso de estudio (material docente no distribuido en el repo)
 Caso Videojuegos.pdf
+
+# Playwright
+playwright-report
+test-results
+blob-report
+playwright/.cache

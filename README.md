@@ -48,9 +48,16 @@ Otros comandos:
 ```bash
 npm test          # suite Vitest: 73 pruebas para los 34 casos de uso
 npm run test:watch
+npm run test:e2e  # construye y ejecuta las pruebas E2E con Playwright
 npm run build     # comprueba tipos y genera dist/
 npm run preview   # sirve dist/ en http://localhost:4173
 npm run typecheck # solo comprobación de TypeScript
+```
+
+La primera vez que se ejecuten las pruebas E2E hay que instalar el navegador de Playwright:
+
+```bash
+npx playwright install chromium
 ```
 
 ## Desplegar en GitHub Pages
@@ -207,7 +214,10 @@ La demo incluye una suite automatizada con **Vitest** que cubre los **34 casos d
 - Las pruebas usan los servicios de negocio y las DAO reales sobre un almacén en memoria (`AlmacenMemoria`), por lo que cada prueba parte de datos limpios.
 - Se comprueban pagos, devoluciones, estadísticas, descuentos, avisos, valoraciones, alquileres vencidos, errores de validación, etc.
 - `src/pruebas/cobertura.test.ts` verifica que cada caso de uso de `casos-de-uso.md` tiene su bloque de pruebas dedicado.
-- El workflow de despliegue ejecuta `npm test` antes del build: si falla alguna prueba, no se publica.
+- `e2e/` contiene pruebas de interfaz con Playwright sobre la aplicación compilada (servida con `vite preview`).
+- El workflow de despliegue ejecuta `npm test` y `npm run test:e2e` antes de publicar: si falla alguna prueba, no se despliega.
+
+Además hay **12 pruebas E2E de interfaz con Playwright** (`e2e/`) que recorren en un navegador real los flujos principales: catálogo y ficha anónima, rutas protegidas, registro/login/perfil/eliminación de cuenta, compra con crédito de alquiler, alquiler/instalación/juego/extensión, devolución completa con reembolso, deseados y aviso de bajada de precio, CRUD de juegos, descuentos, estadísticas, pagos y alta de usuarios desde administración.
 
 La matriz completa caso de uso → pruebas está en [`PRUEBAS.md`](./PRUEBAS.md).
 
