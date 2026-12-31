@@ -8,11 +8,13 @@ import {
 } from 'react-router-dom';
 import { AppProvider } from './estado/AppContext';
 import { Cabecera } from './vistas/componentes/Cabecera';
+import { DemoRunner } from './vistas/componentes/DemoRunner';
 import { Pie } from './vistas/componentes/Pie';
 import { RutaProtegida } from './vistas/componentes/RutaProtegida';
 import { Toasts } from './vistas/componentes/Toasts';
 import { AdminPage } from './vistas/paginas/AdminPage';
 import { BibliotecaPage } from './vistas/paginas/BibliotecaPage';
+import { CasosUsoPage } from './vistas/paginas/CasosUsoPage';
 import { CatalogoPage } from './vistas/paginas/CatalogoPage';
 import { DeseadosPage } from './vistas/paginas/DeseadosPage';
 import { JuegoDetallePage } from './vistas/paginas/JuegoDetallePage';
@@ -38,6 +40,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<CatalogoPage />} />
               <Route path="/juego/:id" element={<JuegoDetallePage />} />
+              <Route path="/casos-de-uso" element={<CasosUsoPage />} />
               <Route path="/login" element={<LoginPage modo="login" />} />
               <Route path="/registro" element={<LoginPage modo="registro" />} />
               <Route
@@ -78,6 +81,7 @@ export default function App() {
           </main>
           <Pie />
           <Toasts />
+          <DemoRunner />
         </div>
       </AppProvider>
     </HashRouter>

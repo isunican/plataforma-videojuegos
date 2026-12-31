@@ -207,6 +207,17 @@ La demo está orientada a probar el flujo funcional y el diseño en capas. No pr
 - La interfaz está solo en español y no se ha realizado una auditoría formal de accesibilidad WAI.
 - No se implementan funcionalmente los requisitos no funcionales de despliegue real (balanceador, servidores, copias de seguridad); se documentan en el caso de estudio. La demo sí adopta decisiones de diseño que los facilitan, como separar DAOs de usuarios y juegos.
 
+## Casos de uso interactivos
+
+La demo incluye una sección **«Casos de uso»** en la cabecera (`/#/casos-de-uso`) con los 34 casos de uso del diseño. Al pulsar **«Simular caso de uso»**:
+
+1. Se reinician los datos de demo y se inicia sesión con el actor correspondiente (anónimo, usuario, administrador o PayPal simulado).
+2. La aplicación navega sola por sus pantallas reales, rellena formularios, pulsa botones de la interfaz y ejecuta las operaciones de negocio.
+3. Un panel flotante va explicando cada paso, resalta el elemento sobre el que actúa y muestra el avance. Se puede avanzar con **«Siguiente»** o detener con **«Detener»**.
+4. Al terminar se muestra un resumen y se puede repetir el caso o volver a la lista.
+
+La definición de los guiones está en `src/demo/casosDemo.ts` y el ejecutor en `src/vistas/componentes/DemoRunner.tsx`. No requiere servicios externos ni Playwright en producción: es automatización de interfaz que viaja dentro de la propia demo estática.
+
 ## Pruebas
 
 La demo incluye una suite automatizada con **Vitest** que cubre los **34 casos de uso** y sus flujos alternativos principales:
@@ -217,7 +228,7 @@ La demo incluye una suite automatizada con **Vitest** que cubre los **34 casos d
 - `e2e/` contiene pruebas de interfaz con Playwright sobre la aplicación compilada (servida con `vite preview`).
 - El workflow de despliegue ejecuta `npm test` y `npm run test:e2e` antes de publicar: si falla alguna prueba, no se despliega.
 
-Además hay **12 pruebas E2E de interfaz con Playwright** (`e2e/`) que recorren en un navegador real los flujos principales: catálogo y ficha anónima, rutas protegidas, registro/login/perfil/eliminación de cuenta, compra con crédito de alquiler, alquiler/instalación/juego/extensión, devolución completa con reembolso, deseados y aviso de bajada de precio, CRUD de juegos, descuentos, estadísticas, pagos y alta de usuarios desde administración.
+Además hay **16 pruebas E2E de interfaz con Playwright** (`e2e/`) que recorren en un navegador real los flujos principales: catálogo y ficha anónima, rutas protegidas, registro/login/perfil/eliminación de cuenta, compra con crédito de alquiler, alquiler/instalación/juego/extensión, devolución completa con reembolso, deseados y aviso de bajada de precio, CRUD de juegos, descuentos, estadísticas, pagos y alta de usuarios desde administración, además de la propia página de casos de uso interactivos.
 
 La matriz completa caso de uso → pruebas está en [`PRUEBAS.md`](./PRUEBAS.md).
 

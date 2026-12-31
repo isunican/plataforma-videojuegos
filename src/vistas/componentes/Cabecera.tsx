@@ -7,6 +7,7 @@ export function Cabecera() {
 
   const enlaces = [
     { a: '/', texto: 'Catálogo', fin: true },
+    { a: '/casos-de-uso', texto: 'Casos de uso', fin: false },
     ...(usuario ? [{ a: '/biblioteca', texto: 'Mi biblioteca', fin: false }] : []),
     ...(usuario
       ? [

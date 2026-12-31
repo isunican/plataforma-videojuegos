@@ -2341,3 +2341,195 @@ fieldset {
 .tarjeta-portada:has(.insignia-descuento) .portada-genero {
   display: none;
 }
+
+/* ------------------------------------------------------------------ */
+/* Casos de uso interactivos                                           */
+/* ------------------------------------------------------------------ */
+
+.casos-aviso p {
+  color: var(--texto-suave);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.casos-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rejilla-casos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+}
+
+.caso-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition:
+    border-color var(--transicion),
+    transform var(--transicion);
+}
+
+.caso-card:hover {
+  border-color: rgba(167, 139, 250, 0.45);
+  transform: translateY(-2px);
+}
+
+.caso-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.caso-numero {
+  color: var(--violeta-claro);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.caso-card h3 {
+  font-size: 16px;
+}
+
+.caso-card p {
+  color: var(--texto-apagado);
+  font-size: 12.5px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.caso-boton {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Panel flotante de simulación */
+
+.demo-panel {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 160;
+  width: min(420px, calc(100vw - 40px));
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: linear-gradient(180deg, #1d2649, #10162d);
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  animation: demo-entrar 180ms ease-out;
+}
+
+@keyframes demo-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.demo-panel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.demo-badge {
+  color: var(--cian);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.demo-cerrar {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+
+.demo-panel h3 {
+  font-size: 17px;
+}
+
+.demo-paso {
+  color: var(--texto-apagado);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.demo-narracion {
+  color: var(--texto-suave);
+  font-size: 13.5px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.demo-progreso {
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(148, 163, 214, 0.15);
+  overflow: hidden;
+}
+
+.demo-progreso span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--violeta), var(--cian));
+  transition: width 350ms ease;
+}
+
+.demo-controles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+
+.demo-completado {
+  color: var(--verde);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.demo-resaltado {
+  outline: 3px solid var(--ambar) !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.18) !important;
+  border-radius: 10px;
+  animation: demo-pulso 1.5s ease-in-out infinite;
+}
+
+@keyframes demo-pulso {
+  0%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.16) !important;
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(251, 191, 36, 0.06) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .demo-panel {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+  }
+}
