@@ -1,0 +1,30 @@
+{
+  "name": "plataforma-videojuegos-demo",
+  "version": "1.0.0",
+  "description": "Demo estática de la Plataforma de videojuegos (caso de estudio IS1)",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run typecheck",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module"
+}
