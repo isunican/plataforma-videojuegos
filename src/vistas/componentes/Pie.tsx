@@ -3,16 +3,27 @@ import { useApp } from '../../estado/AppContext';
 import { ConfirmModal } from './ConfirmModal';
 
 export function Pie() {
-  const { reiniciarDemo } = useApp();
+  const { reiniciarDemo, juegos } = useApp();
   const [confirmar, setConfirmar] = useState(false);
 
   return (
     <footer className="pie">
       <div className="contenedor pie-interior">
         <div>
-          <strong>PixelVault</strong> · Demo académica de la Plataforma de videojuegos
-          <span className="pie-separador">·</span>
-          Arquitectura en 3 capas · Datos guardados solo en este navegador
+          <span>
+            <strong>PixelVault</strong> · Demo académica de la Plataforma de videojuegos
+            <span className="pie-separador">·</span>
+            Arquitectura en 3 capas · Datos guardados solo en este navegador
+            {juegos.some((juego) => juego.igdbId) && (
+              <>
+                <span className="pie-separador">·</span>
+                Datos de videojuegos proporcionados por{' '}
+                <a href="https://www.igdb.com" target="_blank" rel="noreferrer">
+                  IGDB
+                </a>
+              </>
+            )}
+          </span>
         </div>
         <button
           type="button"

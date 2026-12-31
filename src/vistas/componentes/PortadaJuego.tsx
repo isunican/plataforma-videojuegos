@@ -14,13 +14,21 @@ interface PortadaJuegoProps {
   variante?: number;
   etiqueta?: string;
   compacta?: boolean;
+  /** URL de imagen concreta (capturas de IGDB o miniatura de vídeo). */
+  imagenUrl?: string;
 }
 
 /**
- * Portada generada con CSS (sin imágenes externas) para que la demo sea
- * completamente autocontenida en GitHub Pages.
+ * Portada del juego. Si el juego procede de IGDB muestra una captura real;
+ * si no, genera una portada con CSS para que la demo sea autocontenida.
  */
-export function PortadaJuego({ juego, variante = 0, etiqueta, compacta = false }: PortadaJuegoProps) {
+export function PortadaJuego({
+  juego,
+  variante = 0,
+  etiqueta,
+  compacta = false,
+  imagenUrl,
+}: PortadaJuegoProps) {
   const tono = (hashTexto(juego.nombre) + variante * 43) % 360;
   const tono2 = (tono + 75) % 360;
   const iniciales = juego.nombre
@@ -29,6 +37,8 @@ export function PortadaJuego({ juego, variante = 0, etiqueta, compacta = false }
     .join('')
     .slice(0, 2)
     .toUpperCase();
+
+  const urlImagen = imagenUrl ?? (variante === 0 ? juego.portadaUrl : undefined);
 
   const textoEtiqueta =
     etiqueta ??
@@ -40,15 +50,24 @@ export function PortadaJuego({ juego, variante = 0, etiqueta, compacta = false }
 
   return (
     <div
-      className={`portada ${compacta ? 'portada-compacta' : ''}`}
-      style={{
-        background: `linear-gradient(135deg, hsl(${tono} 72% 34%) 0%, hsl(${tono2} 70% 13%) 100%)`,
-      }}
+      className={`portada ${compacta ? 'portada-compacta' : ''} ${
+        urlImagen ? 'portada-con-imagen' : ''
+      }`}
+      style={
+        urlImagen
+          ? undefined
+          : {
+              background: `linear-gradient(135deg, hsl(${tono} 72% 34%) 0%, hsl(${tono2} 70% 13%) 100%)`,
+            }
+      }
       aria-hidden="true"
     >
+      {urlImagen && (
+        <img className="portada-imagen" src={urlImagen} alt="" loading="lazy" />
+      )}
       <span className="portada-brillo" />
       <span className="portada-rejilla" />
-      {!compacta && <span className="portada-iniciales">{iniciales}</span>}
+      {!compacta && !urlImagen && <span className="portada-iniciales">{iniciales}</span>}
       <span className="portada-etiqueta">{textoEtiqueta}</span>
       {!compacta && (
         <span className="portada-genero">{ETIQUETA_GENERO[juego.generos[0]]}</span>

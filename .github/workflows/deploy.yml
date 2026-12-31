@@ -3,6 +3,9 @@ name: Desplegar demo en GitHub Pages
 on:
   push:
     branches: [main, master]
+  schedule:
+    # Actualización semanal de los datos de IGDB (lunes a las 06:00 UTC).
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -29,6 +32,17 @@ jobs:
 
       - name: Instalar dependencias
         run: npm ci
+
+      - name: Actualizar datos de IGDB
+        env:
+          IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
+          IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
+        run: |
+          if [ -n "$IGDB_CLIENT_ID" ] && [ -n "$IGDB_CLIENT_SECRET" ]; then
+            npm run igdb || echo "::warning::No se pudieron actualizar los datos de IGDB; se usan los datos disponibles en el repositorio."
+          else
+            echo "::warning::No hay credenciales de IGDB configuradas; se usan los datos disponibles en el repositorio."
+          fi
 
       - name: Construir la aplicación
         run: npm run build

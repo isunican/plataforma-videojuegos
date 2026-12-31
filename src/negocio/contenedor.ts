@@ -1,8 +1,10 @@
 import {
+  asegurarVersionDatos,
   crearAlmacenLocal,
   reiniciarDatosDemo,
   type Almacen,
 } from '../persistencia/almacenamiento';
+import { VERSION_DATOS } from '../persistencia/datosIniciales';
 import { DAOJuegoLocal } from '../persistencia/daoJuegoLocal';
 import { DAOUsuarioLocal } from '../persistencia/daoUsuarioLocal';
 import { GestionBibliotecaGlobal } from './GestionBibliotecaGlobal';
@@ -15,6 +17,7 @@ import { ServicioUsuarios } from './ServicioUsuarios';
  * Las vistas solo conocen las interfaces de negocio, nunca las DAO.
  */
 export function crearServicios(almacen: Almacen = crearAlmacenLocal()) {
+  asegurarVersionDatos(almacen, VERSION_DATOS);
   const daoUsuario = new DAOUsuarioLocal(almacen);
   const daoJuego = new DAOJuegoLocal(almacen);
   const paypal = new PayPalMock(almacen);

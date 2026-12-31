@@ -19,6 +19,7 @@ La demo implementa el diseño de [`casos-de-uso.md`](./casos-de-uso.md) mantenie
 | Navegación | React Router con `HashRouter` | Enlaces profundos funcionan en GitHub Pages sin configurar redirecciones del servidor |
 | Estilos | CSS propio con variables | Sin dependencias externas; portadas de juegos generadas con CSS |
 | Persistencia | `localStorage` detrás de interfaces DAO | Sustituible por una base de datos real sin cambiar la capa de negocio |
+| Datos de juegos | IGDB (importación en tiempo de build) | Juegos, portadas, capturas, tráilers, géneros y plataformas reales sin exponer credenciales en el frontend |
 | Pagos | Mock de PayPal | Permite simular pagos y dejar registro de operaciones (RNF 10) |
 
 > GitHub Pages solo sirve archivos estáticos, por lo que no se puede ejecutar un backend con base de datos ni una API real de PayPal. La demo traslada toda la lógica al navegador manteniendo las interfaces y responsabilidades del diseño.
@@ -28,8 +29,8 @@ La demo implementa el diseño de [`casos-de-uso.md`](./casos-de-uso.md) mantenie
 | Usuario | Contraseña | Rol | Contenido inicial |
 |---|---|---|---|
 | `admin` | `admin` | Administrador | Acceso al panel de administración |
-| `demo` | `demo` | Usuario | Aetherfall comprado e instalado, Neon Drift alquilado, Liga Estelar en deseados con aviso |
-| `ana` | `ana` | Usuario | Dos juegos comprados y valoraciones de ejemplo |
+| `demo` | `demo` | Usuario | Primer juego comprado e instalado, tercer juego alquilado y quinto en deseados con aviso |
+| `ana` | `ana` | Usuario | Dos primeros juegos comprados y valoraciones de ejemplo |
 
 Los datos se guardan en `localStorage` del navegador. El botón **«Reiniciar datos de demo»** del pie de página restaura el estado inicial.
 
@@ -65,6 +66,42 @@ Detalles de compatibilidad con Pages:
 - `vite.config.ts` usa `base: './'`, por lo que los recursos se cargan con rutas relativas y funcionan tanto en la raíz como en la subruta del repositorio.
 - Se usa `HashRouter` (`/#/juego/j1`, `/#/admin/juegos`…), de modo que recargar una página o compartir un enlace profundo no produce un 404.
 - `package-lock.json` está incluido para que el workflow pueda usar `npm ci`.
+
+## Datos reales de IGDB
+
+La demo puede utilizar juegos reales de [IGDB](https://www.igdb.com). IGDB requiere credenciales de una aplicación de Twitch (`Client ID` y `Client Secret`). Esas credenciales **no se incluyen en el frontend**: GitHub Actions las usa como secretos para ejecutar el script `npm run igdb` durante el build y generar `src/datos/juegosIgdb.json`, un JSON estático que Vite empaqueta en la demo.
+
+### Configurar las credenciales en GitHub
+
+1. Crea una aplicación en la [consola de desarrolladores de Twitch](https://dev.twitch.tv/console/apps) y obtén su `Client ID` y `Client Secret`.
+2. En el repositorio, entra en **Settings → Secrets and variables → Actions → New repository secret** y crea:
+   - `IGDB_CLIENT_ID`
+   - `IGDB_CLIENT_SECRET`
+3. Lanza el workflow manualmente o haz push a `main`:
+   ```bash
+   gh workflow run deploy.yml --repo isunican/plataforma-videojuegos
+   ```
+
+El workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) ejecuta `npm run igdb` en cada push, en cada ejecución manual y semanalmente (lunes a las 06:00 UTC). Si no hay secretos configurados o IGDB no responde, se usan los datos disponibles en el repositorio y el despliegue continúa.
+
+### Actualizar los datos en local
+
+```bash
+IGDB_CLIENT_ID=tu_client_id IGDB_CLIENT_SECRET=tu_client_secret npm run igdb
+npm run build
+```
+
+También se aceptan las variables `TWITCH_CLIENT_ID` y `TWITCH_CLIENT_SECRET`.
+
+El script [`scripts/actualizar-igdb.mjs`](./scripts/actualizar-igdb.mjs):
+- Solicita un token a Twitch e invoca la API de IGDB.
+- Selecciona hasta 12 juegos populares con portada, descripción, género y al menos una plataforma de escritorio (Windows, Linux o macOS).
+- Descarga los metadatos y genera URLs de portadas, capturas y vídeos de YouTube alojados en IGDB.
+- Escribe el resultado en `src/datos/juegosIgdb.json`.
+
+Si el JSON está vacío o tiene menos de 5 juegos, la demo usa el catálogo de ejemplo de reserva. Al cambiar de fuente de datos (de ejemplo a IGDB), la demo limpia el `localStorage` antiguo una sola vez para resembrar los datos.
+
+> **Importante:** IGDB no ofrece precios de venta ni de alquiler. Los precios y descuentos que muestra la demo son valores simulados asignados de forma determinista a cada juego. Las portadas, capturas y miniaturas de vídeo se cargan desde `images.igdb.com` y `img.youtube.com`, por lo que se necesita conexión a Internet para verlas. En el pie de página y en la ficha de cada juego se muestra la atribución y el enlace a IGDB.
 
 ## Funcionalidades implementadas
 
@@ -141,6 +178,7 @@ Flujo de dependencias: **vistas → interfaces de negocio → DAOs/almacén o IP
 - **Jugar**: al no existir ejecución real del juego en una demo web estática, cada pulsación de «Jugar 1 h» simula una hora de juego para desbloquear la valoración.
 - **Doble confirmación (RNF 05)**: las operaciones críticas (pagos, devoluciones, borrado de juegos y eliminación de cuenta) se realizan desde un botón de acción y un diálogo de confirmación posterior.
 - **Registro de pagos (RNF 10)**: todas las operaciones de pago y devolución pasan por `PayPalMock`, que las guarda y las muestra en el panel de administración.
+- **Datos de IGDB**: los juegos reales incluyen portada, capturas, tráilers, géneros y plataformas de IGDB. El catálogo se limita a 12 juegos y los precios/descuentos son simulados, ya que IGDB no comercializa ni publica precios.
 
 ## Alcance y limitaciones de la demo
 

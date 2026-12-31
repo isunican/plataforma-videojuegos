@@ -87,6 +87,9 @@ export function JuegoDetallePage() {
   const negativas = valoraciones.length - positivas;
   const porcentajePositivas =
     valoraciones.length > 0 ? Math.round((positivas / valoraciones.length) * 100) : 0;
+  const anioLanzamiento = juego.lanzamiento
+    ? new Date(juego.lanzamiento).getFullYear()
+    : Number.NaN;
 
   const estaEnBiblioteca = Boolean(compradoActivo || alquiladoActivo);
 
@@ -203,6 +206,26 @@ export function JuegoDetallePage() {
           <h1>{juego.nombre}</h1>
           <p className="detalle-descripcion">{juego.descripcion}</p>
 
+          {(Number.isFinite(anioLanzamiento) || juego.igdbUrl) && (
+            <div className="detalle-origen">
+              {Number.isFinite(anioLanzamiento) && (
+                <span>
+                  Lanzamiento: <strong>{anioLanzamiento}</strong>
+                </span>
+              )}
+              {juego.igdbUrl && (
+                <a
+                  href={juego.igdbUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="enlace-externo"
+                >
+                  Ver ficha en IGDB ↗
+                </a>
+              )}
+            </div>
+          )}
+
           <div className="detalle-resumen">
             <div className="dato-resumen">
               <span className="precio-etiqueta">Compra</span>
@@ -248,19 +271,48 @@ export function JuegoDetallePage() {
             ) : (
               <div className="galeria">
                 {juego.capturas.map((captura, indice) => (
-                  <PortadaJuego key={captura.id} juego={juego} variante={indice + 1} />
+                  <PortadaJuego
+                    key={captura.id}
+                    juego={juego}
+                    variante={indice + 1}
+                    etiqueta={`Captura ${indice + 1}`}
+                    imagenUrl={captura.url}
+                  />
                 ))}
-                {juego.videos.map((video, indice) => (
-                  <div key={video.id} className="galeria-video">
-                    <PortadaJuego
-                      juego={juego}
-                      variante={juego.capturas.length + indice + 1}
-                    />
-                    <span className="galeria-play" aria-hidden="true">
-                      ▶
-                    </span>
-                  </div>
-                ))}
+                {juego.videos.map((video, indice) => {
+                  const miniatura = video.videoId
+                    ? 'https://img.youtube.com/vi/' + video.videoId + '/hqdefault.jpg'
+                    : undefined;
+                  const contenido = (
+                    <>
+                      <PortadaJuego
+                        juego={juego}
+                        variante={juego.capturas.length + indice + 1}
+                        etiqueta={`Vídeo ${indice + 1}`}
+                        imagenUrl={miniatura}
+                      />
+                      <span className="galeria-play" aria-hidden="true">
+                        ▶
+                      </span>
+                    </>
+                  );
+                  return video.videoId ? (
+                    <a
+                      key={video.id}
+                      className="galeria-video-enlace"
+                      href={'https://www.youtube.com/watch?v=' + video.videoId}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={'Ver vídeo de ' + juego.nombre + ' en YouTube'}
+                    >
+                      {contenido}
+                    </a>
+                  ) : (
+                    <div key={video.id} className="galeria-video">
+                      {contenido}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </section>

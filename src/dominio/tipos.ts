@@ -25,10 +25,14 @@ export const ETIQUETA_PLATAFORMA: Record<TipoPlataforma, string> = {
 
 export interface Captura {
   id: string;
+  /** URL de la captura (se usa cuando los datos proceden de IGDB). */
+  url?: string;
 }
 
 export interface Video {
   id: string;
+  /** Identificador de vídeo de YouTube (IGDB devuelve este identificador). */
+  videoId?: string;
 }
 
 export interface Estadistica {
@@ -51,6 +55,27 @@ export interface Juego {
   capturas: Captura[];
   videos: Video[];
   estadistica: Estadistica;
+  /** Campos opcionales presentes cuando el juego procede de IGDB. */
+  portadaUrl?: string;
+  igdbId?: number;
+  igdbUrl?: string;
+  /** Fecha de lanzamiento en formato ISO (YYYY-MM-DD). */
+  lanzamiento?: string;
+}
+
+/** Juego importado desde IGDB por scripts/actualizar-igdb.mjs. */
+export interface JuegoIgdb {
+  igdbId: number;
+  igdbUrl: string;
+  nombre: string;
+  descripcion: string;
+  generos: TipoGenero[];
+  plataformas: TipoPlataforma[];
+  portadaUrl: string;
+  capturas: Captura[];
+  videos: Video[];
+  lanzamiento?: string;
+  puntuacion?: number;
 }
 
 /** Datos que introduce el administrador al crear o editar un juego. */
