@@ -33,6 +33,36 @@ test('la página de casos de uso interactivos lista los 34 casos', async ({ page
   await expect(page.getByRole('heading', { name: 'Administración', exact: true })).toBeVisible();
 });
 
+test('la tarjeta flotante muestra todos los pasos y marca hecho, actual y pendiente', async ({
+  page,
+}) => {
+  await page.goto('/#/casos-de-uso');
+  await page.locator('[data-demo-caso="comprar"]').click();
+  const panel = page.locator('.demo-panel');
+  await expect(panel).toBeVisible();
+
+  const pasos = panel.locator('.demo-paso-item');
+  await expect(pasos).toHaveCount(5);
+  await expect(panel.locator('.demo-paso-actual')).toHaveCount(1);
+  await expect(panel.locator('.demo-paso-pendiente')).toHaveCount(4);
+  await expect(pasos.first()).toContainText('El usuario demo abre un juego que tiene alquilado.');
+
+  const limite = Date.now() + 20_000;
+  while (Date.now() < limite) {
+    if ((await panel.locator('.demo-completado').count()) > 0) break;
+    const siguiente = panel.getByRole('button', { name: 'Siguiente →' });
+    if (await siguiente.isVisible().catch(() => false)) {
+      await siguiente.click().catch(() => undefined);
+    }
+    await page.waitForTimeout(60);
+  }
+
+  await expect(panel).toContainText('Caso de uso completado');
+  await expect(panel.locator('.demo-paso-hecho')).toHaveCount(5);
+  await expect(panel.locator('.demo-paso-actual')).toHaveCount(0);
+  await expect(panel.locator('.demo-paso-pendiente')).toHaveCount(0);
+});
+
 test('simula en directo el caso Comprar con crédito de alquiler', async ({ page }) => {
   const avisos: string[] = [];
   page.on('console', (msg) => {

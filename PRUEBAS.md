@@ -66,7 +66,7 @@ Además de los flujos principales, las pruebas cubren flujos alternativos releva
 
 ## Pruebas E2E de interfaz (Playwright)
 
-Además de las pruebas de negocio, la carpeta [`e2e/`](./e2e) contiene **16 pruebas E2E** que arrancan la aplicación compilada y la recorren con Chromium:
+Además de las pruebas de negocio, la carpeta [`e2e/`](./e2e) contiene **17 pruebas E2E** que arrancan la aplicación compilada y la recorren con Chromium:
 
 | Archivo | Flujo principal comprobado |
 |---|---|
@@ -75,7 +75,7 @@ Además de las pruebas de negocio, la carpeta [`e2e/`](./e2e) contiene **16 prue
 | `e2e/biblioteca.spec.ts` | Compra con crédito de alquiler, alquiler + instalación + juego + extensión, y flujo completo de compra + valoración negativa + devolución con reembolso |
 | `e2e/deseados.spec.ts` | Marcar/desmarcar deseado y aviso de bajada de precio tras configurar un descuento desde administración |
 | `e2e/administracion.spec.ts` | CRUD de juegos, búsqueda avanzada, descuentos, estadísticas, registro de pagos y alta de usuarios |
-| `e2e/casos-demo.spec.ts` | Página de casos de uso interactivos: listado de los 34 casos y simulaciones en directo de Comprar, Registrar usuario y Configurar descuentos |
+| `e2e/casos-demo.spec.ts` | Página de casos de uso interactivos: listado de los 34 casos, lista de pasos con estados hecho/actual/pendiente y simulaciones en directo de Comprar, Registrar usuario y Configurar descuentos |
 
 Se ejecutan con:
 

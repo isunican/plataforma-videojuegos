@@ -335,7 +335,6 @@ export function DemoRunner() {
     detener();
   };
 
-  const pasoActual = caso.pasos[Math.min(indice, caso.pasos.length - 1)];
   const progreso = caso.pasos.length > 0 ? (indice / caso.pasos.length) * 100 : 0;
 
   return (
@@ -357,55 +356,77 @@ export function DemoRunner() {
         <>
           <p className="demo-completado">✓ Caso de uso completado</p>
           <p className="demo-narracion">{caso.resumen}</p>
-          <div className="demo-controles">
-            <button
-              type="button"
-              className="boton boton-primario boton-pequeno"
-              onClick={() => lanzarSimulacionCaso(caso.id)}
-            >
-              Repetir
-            </button>
-            <button
-              type="button"
-              className="boton boton-secundario boton-pequeno"
-              onClick={verMasCasos}
-            >
-              Ver más casos
-            </button>
-          </div>
         </>
       ) : (
-        <>
-          <p className="demo-paso">
-            Paso {indice + 1} de {caso.pasos.length} · {caso.actor}
-          </p>
-          <p className="demo-narracion">{pasoActual?.narracion}</p>
-          <div
-            className="demo-progreso"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(progreso)}
+        <p className="demo-paso">
+          Paso {indice + 1} de {caso.pasos.length} · {caso.actor}
+        </p>
+      )}
+
+      <ol className="demo-pasos" aria-label="Pasos del caso de uso">
+        {caso.pasos.map((paso, i) => {
+          const estado = completado || i < indice ? 'hecho' : i === indice ? 'actual' : 'pendiente';
+          return (
+            <li
+              key={`${caso.id}-paso-${i}`}
+              className={`demo-paso-item demo-paso-${estado}`}
+              aria-current={estado === 'actual' ? 'step' : undefined}
+            >
+              <span className="demo-paso-marca" aria-hidden="true">
+                {estado === 'hecho' ? '✓' : i + 1}
+              </span>
+              <span className="demo-paso-texto">{paso.narracion}</span>
+            </li>
+          );
+        })}
+      </ol>
+
+      {!completado && (
+        <div
+          className="demo-progreso"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progreso)}
+        >
+          <span style={{ width: `${progreso}%` }} />
+        </div>
+      )}
+
+      {completado ? (
+        <div className="demo-controles">
+          <button
+            type="button"
+            className="boton boton-primario boton-pequeno"
+            onClick={() => lanzarSimulacionCaso(caso.id)}
           >
-            <span style={{ width: `${progreso}%` }} />
-          </div>
-          <div className="demo-controles">
-            <button
-              type="button"
-              className="boton boton-primario boton-pequeno"
-              onClick={() => avanzarRef.current?.()}
-            >
-              Siguiente →
-            </button>
-            <button
-              type="button"
-              className="boton boton-fantasma boton-pequeno"
-              onClick={detener}
-            >
-              Detener
-            </button>
-          </div>
-        </>
+            Repetir
+          </button>
+          <button
+            type="button"
+            className="boton boton-secundario boton-pequeno"
+            onClick={verMasCasos}
+          >
+            Ver más casos
+          </button>
+        </div>
+      ) : (
+        <div className="demo-controles">
+          <button
+            type="button"
+            className="boton boton-primario boton-pequeno"
+            onClick={() => avanzarRef.current?.()}
+          >
+            Siguiente →
+          </button>
+          <button
+            type="button"
+            className="boton boton-fantasma boton-pequeno"
+            onClick={detener}
+          >
+            Detener
+          </button>
+        </div>
       )}
     </aside>
   );

@@ -228,7 +228,7 @@ La demo incluye una suite automatizada con **Vitest** que cubre los **34 casos d
 - `e2e/` contiene pruebas de interfaz con Playwright sobre la aplicación compilada (servida con `vite preview`).
 - El workflow de despliegue ejecuta `npm test` y `npm run test:e2e` antes de publicar: si falla alguna prueba, no se despliega.
 
-Además hay **16 pruebas E2E de interfaz con Playwright** (`e2e/`) que recorren en un navegador real los flujos principales: catálogo y ficha anónima, rutas protegidas, registro/login/perfil/eliminación de cuenta, compra con crédito de alquiler, alquiler/instalación/juego/extensión, devolución completa con reembolso, deseados y aviso de bajada de precio, CRUD de juegos, descuentos, estadísticas, pagos y alta de usuarios desde administración, además de la propia página de casos de uso interactivos.
+Además hay **17 pruebas E2E de interfaz con Playwright** (`e2e/`) que recorren en un navegador real los flujos principales: catálogo y ficha anónima, rutas protegidas, registro/login/perfil/eliminación de cuenta, compra con crédito de alquiler, alquiler/instalación/juego/extensión, devolución completa con reembolso, deseados y aviso de bajada de precio, CRUD de juegos, descuentos, estadísticas, pagos y alta de usuarios desde administración, además de la propia página de casos de uso interactivos.
 
 La matriz completa caso de uso → pruebas está en [`PRUEBAS.md`](./PRUEBAS.md).
 
