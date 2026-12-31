@@ -4,12 +4,13 @@
   "description": "Demo estática de la Plataforma de videojuegos (caso de estudio IS1)",
   "main": "index.js",
   "scripts": {
-    "test": "npm run typecheck",
+    "test": "vitest run",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "igdb": "node scripts/actualizar-igdb.mjs"
+    "igdb": "node scripts/actualizar-igdb.mjs",
+    "test:watch": "vitest"
   },
   "keywords": [],
   "author": "",
@@ -20,11 +21,13 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "private": true,
   "type": "module"

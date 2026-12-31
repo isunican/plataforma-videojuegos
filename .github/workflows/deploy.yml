@@ -33,6 +33,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Ejecutar pruebas
+        run: npm test
+
       - name: Actualizar datos de IGDB
         env:
           IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}

@@ -46,6 +46,8 @@ npm run dev       # http://localhost:5173
 Otros comandos:
 
 ```bash
+npm test          # suite Vitest: 73 pruebas para los 34 casos de uso
+npm run test:watch
 npm run build     # comprueba tipos y genera dist/
 npm run preview   # sirve dist/ en http://localhost:4173
 npm run typecheck # solo comprobación de TypeScript
@@ -160,6 +162,13 @@ src/
 ├── vistas/
 │   ├── componentes/         # Cabecera, Pie, Modal, ConfirmModal, PortadaJuego...
 │   └── paginas/             # Catálogo, ficha, biblioteca, deseados, perfil, login y admin
+├── pruebas/                 # Suite Vitest de los 34 casos de uso
+│   ├── ayudas.ts
+│   ├── usuarios.test.ts
+│   ├── bibliotecaUsuario.test.ts
+│   ├── bibliotecaGlobal.test.ts
+│   ├── administracion.test.ts
+│   └── cobertura.test.ts
 ├── App.tsx                  # Rutas (HashRouter)
 ├── main.tsx
 └── styles.css               # Tema visual completo y responsive
@@ -191,7 +200,19 @@ La demo está orientada a probar el flujo funcional y el diseño en capas. No pr
 - La interfaz está solo en español y no se ha realizado una auditoría formal de accesibilidad WAI.
 - No se implementan funcionalmente los requisitos no funcionales de despliegue real (balanceador, servidores, copias de seguridad); se documentan en el caso de estudio. La demo sí adopta decisiones de diseño que los facilitan, como separar DAOs de usuarios y juegos.
 
+## Pruebas
+
+La demo incluye una suite automatizada con **Vitest** que cubre los **34 casos de uso** y sus flujos alternativos principales:
+
+- Las pruebas usan los servicios de negocio y las DAO reales sobre un almacén en memoria (`AlmacenMemoria`), por lo que cada prueba parte de datos limpios.
+- Se comprueban pagos, devoluciones, estadísticas, descuentos, avisos, valoraciones, alquileres vencidos, errores de validación, etc.
+- `src/pruebas/cobertura.test.ts` verifica que cada caso de uso de `casos-de-uso.md` tiene su bloque de pruebas dedicado.
+- El workflow de despliegue ejecuta `npm test` antes del build: si falla alguna prueba, no se publica.
+
+La matriz completa caso de uso → pruebas está en [`PRUEBAS.md`](./PRUEBAS.md).
+
 ## Documentación relacionada
 
 - `Caso Videojuegos.pdf`: documento de diseño original (se mantiene en local y no se distribuye en este repositorio).
 - [`casos-de-uso.md`](./casos-de-uso.md): especificación detallada de los 34 casos de uso.
+- [`PRUEBAS.md`](./PRUEBAS.md): estrategia de pruebas y matriz de cobertura.
